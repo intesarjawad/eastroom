@@ -503,7 +503,7 @@ addEventListener('keydown', (e) => {
   else if (S.flowing && (k === 'ArrowUp' || k === 'ArrowDown')) { e.preventDefault(); nudge(S.wpm + (k === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 50 : 10)); }
   else if (S.flowing && ['PageDown', 'PageUp', 'Home', 'End'].includes(k)) setFlow(false);
   else if (k === 'v') $('#voice').click();
-  else if (k === 'l') $('#lib').click();
+  else if (k === 'l' || k === 'Escape') $('#lib').click();
   else if (k === 'k') keepLine();
 });
 flow.addEventListener('click', (e) => {                            // click a word: the light goes there and leads on
