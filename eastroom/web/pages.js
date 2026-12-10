@@ -2,6 +2,7 @@
 // panel by panel: the panel in turn is lit and brought close and the rest steps back, which is the reader's light, applied to pictures.
 // Panels are found on the device by looking for the gutters between them; a page where none are found is read whole.
 import './carry.js';
+import { shortcuts } from './keys.js';
 import * as rec from './state.js';
 import { findPanels } from './panels.js';
 
@@ -82,7 +83,7 @@ toggle('#guide', 'guide'); toggle('#pair', 'pair');
 $('#next').onclick = () => step(1); $('#prev').onclick = () => step(-1);
 const wake = () => { document.body.classList.remove('away'); clearTimeout(S.bars); S.bars = setTimeout(() => document.body.classList.add('away'), 3200); };
 stage.addEventListener('click', (e) => { const x = e.clientX / innerWidth, on = book.rtl ? x < 0.35 : x > 0.65, back = book.rtl ? x > 0.65 : x < 0.35; if (on) step(1); else if (back) step(-1); else document.body.classList.contains('away') ? wake() : document.body.classList.add('away'); });
-addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, fwd = book.rtl ? 'ArrowLeft' : 'ArrowRight', bwd = book.rtl ? 'ArrowRight' : 'ArrowLeft';
+shortcuts((e) => { const k = e.key, fwd = book.rtl ? 'ArrowLeft' : 'ArrowRight', bwd = book.rtl ? 'ArrowRight' : 'ArrowLeft';
   if (k === fwd || k === ' ' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); step(1); } else if (k === bwd || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); step(-1); }
   else if (k === 'p') $('#guide').click(); else if (k === 'Escape') location.href = './'; else if (k === 'Home') show(0); else if (k === 'End') show(total - 1); else return; wake(); });
 addEventListener('pointermove', (e) => e.pointerType === 'mouse' && wake());

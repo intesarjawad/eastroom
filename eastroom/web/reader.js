@@ -1,6 +1,7 @@
 // East Room's reader: any book of the library as one continuous text. Reading is light.
 // Nothing here knows a particular book: pictures, narration, key lines and headings are all optional.
 import './carry.js';
+import { shortcuts } from './keys.js';
 import { prepareWithSegments, layoutNextLine } from './vendor/pretext/layout.js';
 import { makeWorld, endpaper, titleRows } from './world.js';
 import { sound } from './sound.js';
@@ -493,8 +494,7 @@ for (const k of ['pointerup', 'click']) addEventListener(k, () => { S.blocked = 
 voice.addEventListener('error', () => {                            // a recording that cannot be fetched (Home asleep, not held here): this part falls back to the device's voice
   const p = W[S.g]?.part; if (!p || !S.src) return; p.lost = true; for (let g = p.g0; g < p.g1; g++) W[g].time = null; S.playing = false; S.src = ''; if (p === S.part) { S.part = null; }
 });
-addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+shortcuts((e) => {
   S.touched = true; S.blocked = S.mute = false; wake(); const k = e.key, map = document.body.classList.contains('map');
   if (k === 'Escape' && map) showBook(false);
   else if (k === 'm') showBook(!map);
