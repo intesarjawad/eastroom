@@ -49,6 +49,7 @@ In the app (`eastroom/web`):
 | `local.js` | on a published copy: reads a visitor's file in their own browser, with the package's Python on Pyodide |
 | `state.js`, `records.js` | this device's record, and how many devices' records become one view |
 | `voice.js`, `sound.js` | the device's own voice, and the interface sounds |
+| `keys.js` | the page's shortcuts, which wait while a dialog is open |
 | `colour.js`, `cover.js` | a book's colours, and its cover as a lit object |
 
 ## Routes

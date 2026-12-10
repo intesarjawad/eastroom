@@ -28,6 +28,7 @@ The app has a new name: **East Room**. It was called Devour. The command is `eas
 - East Room needs Python 3.11 or newer. Python 3.10 is past its end of life, and the libraries behind PDF reading and the voices (Pillow, filelock) publish their security fixes only for newer versions. The installers bring their own Python, so nothing changes for anyone who used them.
 
 ### Fixed
+- Reader: with a picture enlarged, a key acted on the book behind it: L left the book and M opened its parts. Keys now wait until the picture is closed.
 - Export: pictures that stand inside a book's text, and the pages of a comic, were left out of the exported site. The demo's Alice in Wonderland was missing John Tenniel's drawings for it.
 - Export: a library with no books in it can be exported.
 - Settings: the Workshop page could lose its answer from Home when it asked at the instant a step was replacing a file. Seen as a failed check on Windows.

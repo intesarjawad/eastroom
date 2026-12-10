@@ -1,6 +1,7 @@
 // East Room's library, made for hundreds of books. One set of books in two arrangements of the same objects (shelves of books, an index of titles; a wall of covers where shelves cannot be drawn),
 // found by typing, ordered four ways, with the book you are in on top. Details open in place; a book being added shows its stages on the book itself.
 import './carry.js';
+import { shortcuts } from './keys.js';
 import { sound } from './sound.js';
 import { makeCover } from './cover.js';
 import { makeShelf } from './shelf.js';
@@ -397,8 +398,8 @@ function step(dx, dy) {
   const far = S.list.filter((b) => (dy > 0 ? b.y > cur.y + 4 : b.y < cur.y - 4)); if (!far.length) return;
   const ry = dy > 0 ? Math.min(...far.map((b) => b.y)) : Math.max(...far.map((b) => b.y)); focus(far.filter((b) => b.y === ry).reduce((a, b) => (Math.abs(b.x - cur.x) < Math.abs(a.x - cur.x) ? b : a)));
 }
-addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, typing = e.target === q;
+shortcuts((e) => {
+  const k = e.key, typing = e.target === q;
   if (k === 'Escape') { if (S.sel) select(null); else if (S.q) { q.value = S.q = ''; arrange(); } if (typing) q.blur(); return; }
   if (typing) { if (k === 'ArrowDown' || k === 'Enter') { e.preventDefault(); focus(S.list[0]); } return; }
   if (k === '/' || (k.length === 1 && /[\p{L}\p{N}]/u.test(k) && !e.target.closest('button, a.read, a.disc, a.vol'))) { if (k === '/') e.preventDefault(); q.focus(); return; }   // just start typing: it goes to the search
